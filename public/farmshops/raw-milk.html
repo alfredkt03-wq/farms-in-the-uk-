@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find raw milk in the UK | Find Farms Near You: UK</title>
+<meta name="description" content="Registered raw drinking milk producers and milk vending machines in England, Wales and Northern Ireland, with the rules for buying raw milk.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-mode="milk" data-country="the UK" data-center="54.3,-3.2" data-zoom="6">
+<div class="wrap">
+<header class="top">
+  <a class="brand" href="./" aria-label="Find Farms Near You: UK home">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 18 20 6l15 12v16H5z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M14 34V23h12v11M14 23l12 11M26 23 14 34" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+    <span>Find Farms Near You: UK</span>
+  </a>
+  <nav class="nav" aria-label="Main">
+    <a href="./">Find a farm shop</a>
+    <a href="/farm-shops/">By county</a>
+    <a href="/butchers/">Butchers</a>
+    <a href="/fishmongers/">Fishmongers</a>
+    <a href="raw-milk.html" aria-current="page">Raw milk</a>
+    <a href="map.html">Map</a>
+    <a href="#rules">Rules</a>
+  </nav>
+</header>
+<main>
+<nav class="sections" id="sections" aria-label="What are you looking for?"><a href="./?type=farm_shop"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 14 16 5l12 9v13H4z"/><path d="M12 27v-8h8v8M12 19l8 8M20 19l-8 8"/></svg><b>Farm shops</b><span class="n" data-n="farm_shop"></span></a><a href="./?type=butcher"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 9h17v9H5z"/><path d="M22 12h5v3h-5"/><circle cx="9" cy="13" r="1.2"/><path d="M5 18c2 6 6 8 9 8"/></svg><b>Butchers</b><span class="n" data-n="butcher"></span></a><a href="./?type=fishmonger"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 16c4-6 12-8 18-4l5-4v16l-5-4c-6 4-14 2-18-4z"/><circle cx="10" cy="15" r="1.2"/></svg><b>Fishmongers</b><span class="n" data-n="fishmonger"></span></a><a href="raw-milk.html" aria-current="page"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 4h8v4l3 4v15a1 1 0 0 1-1 1H10a1 1 0 0 1-1-1V12l3-4z"/><path d="M9 16h14"/></svg><b>Raw milk</b><span class="n" data-n="milk_any"></span></a><a href="./"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 5h9v9H5zM18 5h9v9h-9zM5 18h9v9H5zM18 18h9v9h-9z"/></svg><b>Everything</b><span class="n" data-n="all"></span></a></nav>
+<section class="hero">
+  <div>
+    <p class="eyebrow">Raw drinking milk</p>
+    <h1>Find raw milk in the UK.</h1>
+    <p class="lede">Registered producers and milk vending machines near you.</p>
+      <div class="filters">
+        <div class="full"><label for="q">Search raw milk producers</label>
+        <input id="q" type="search" placeholder="Name, town, postcode or product" autocomplete="off"></div>
+        <div><label for="region">Region</label><select id="region"><option value="">All of the UK</option></select></div>
+        <div><label for="kind">Type</label><select id="kind"><option value="milk_any">Raw milk and vending machines</option><option value="raw_milk">Raw milk producers (FSA register)</option><option value="milk_vending">Milk vending machines</option></select></div>
+      </div>
+      <div class="tools">
+
+        <button class="btn" id="near" type="button">Near me</button>
+      </div>
+      <p class="count" id="total">Loading…</p>
+  </div>
+    <div class="mapbox">
+      <p class="maphead"><span>↗ Pick a pin on the map</span></p>
+      <div id="map" role="region" aria-label="Map of results"></div>
+      <div class="legend">
+                <span><i style="background:#b5651d;opacity:.6"></i>Raw milk producer (approximate)</span>
+        <span><i style="background:#3d5a80"></i>Milk vending machine</span>
+      </div>
+    </div>
+</section>
+<section class="results" id="results" aria-live="polite">
+  <div class="rhead"><h2>Raw milk and vending machines</h2><span class="n" id="rcount"></span></div>
+  <div id="list"><p class="status">Loading…</p></div>
+  <p class="more" id="more" hidden><button class="btn" type="button">Show more</button></p>
+</section>
+<section class="block" id="rules">
+  <h2>How buying raw milk works in the UK.</h2>
+  <div class="cols">
+    <div>
+      <p>Selling raw (unpasteurised) cows’ drinking milk is legal in England, Wales and Northern Ireland, but only directly to the consumer, and only by a registered raw drinking milk producer. In Scotland all sales of raw drinking milk and raw cream are banned.</p>
+      <p>A registered producer may sell:</p>
+      <ul>
+        <li>at the farm gate or in farmhouse catering, including a vending machine on the farm</li>
+        <li>at registered farmers’ markets</li>
+        <li>from a milk round (a vehicle used as a shop)</li>
+        <li>by direct online sales</li>
+      </ul>
+      <p>It is illegal to sell raw milk in any other setting, so you will not find it in a shop or supermarket.</p>
+    </div>
+    <div>
+      <p>Producers must be registered with the Food Standards Agency, keep a healthy herd free of TB and brucellosis, pass routine inspections and put a health warning on the label.</p>
+      <p><b>Before you buy,</b> check that the producer is on the FSA register and read the FSA’s advice on raw drinking milk, including who it says should avoid it.</p>
+      <p><a href="https://www.food.gov.uk/safety-hygiene/raw-drinking-milk" target="_blank" rel="noopener">FSA guidance on raw drinking milk ↗</a></p>
+      <p>Community-run directory with more raw dairy listings (including cheese, butter and kefir): <a href="https://getrawmilk.com/browse/UK" target="_blank" rel="noopener">getrawmilk.com, England ↗</a>. It is not an official register, so check the producer against the FSA list.</p>
+    </div>
+  </div>
+  <div class="callout"><b>About the pins</b><p>The FSA register gives each producer’s town and postcode area, not a street address, so those pins are approximate. Milk vending machines come from OpenStreetMap volunteers and the milk in them may be pasteurised. Always contact the producer to confirm where and when you can buy.</p></div>
+</section>
+</main>
+<footer class="foot">
+  <p><b>Check before you travel.</b> Details come from volunteers and public registers and can be out of date. Phone the shop for opening hours and stock.</p>
+  <p>Farm shop and milk vending machine data: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> (ODbL). Raw milk producers: <a href="https://www.food.gov.uk/safety-hygiene/raw-drinking-milk" target="_blank" rel="noopener">Food Standards Agency</a> register, published under the Open Government Licence v3.0. Registered farms: <a href="https://www.food.gov.uk/uk-food-hygiene-rating-data-api" target="_blank" rel="noopener">Food Standards Agency Food Hygiene Rating Scheme</a> (only farms with a public address; the FSA withholds home addresses). Postcodes and regions: postcodes.io.</p>
+  <p id="updated"></p>
+</footer>
+</div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

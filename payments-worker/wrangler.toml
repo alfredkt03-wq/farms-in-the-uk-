@@ -1,0 +1,9 @@
+name = "find-farms-payments"
+main = "worker.js"
+compatibility_date = "2026-12-04"
+
+# After deploying, set your Stripe secret key as a secret (never commit it,
+# never put it in this file):
+#   npx wrangler secret put STRIPE_SECRET_KEY
+# It will prompt you to paste the key — it's stored encrypted by Cloudflare,
+# not in this repo.

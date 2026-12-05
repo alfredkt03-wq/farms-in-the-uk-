@@ -1,0 +1,17 @@
+{
+  "name": "find-farms-near-you-uk",
+  "version": "1.0.0",
+  "description": "Find Farms Near You: UK — farm shop, butcher, fishmonger and raw milk directory",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js"
+  },
+  "license": "ISC",
+  "dependencies": {
+    "compression": "^1.8.2",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "node-cron": "^4.6.0",
+    "node-fetch": "^2.7.0"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "name": "Find Farms Near You: UK",
+  "short_name": "Find Farms",
+  "description": "Find farm shops, butchers, fishmongers, egg sellers and raw milk producers across the UK on a map.",
+  "start_url": "/farmshops/map.html?source=pwa",
+  "id": "/farmshops/map.html",
+  "scope": "/farmshops/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f3f0e7",
+  "theme_color": "#173c29",
+  "lang": "en-GB",
+  "categories": ["food", "lifestyle", "navigation"],
+  "icons": [
+    { "src": "store-assets/android-icon-48.png", "sizes": "48x48", "type": "image/png" },
+    { "src": "store-assets/android-icon-72.png", "sizes": "72x72", "type": "image/png" },
+    { "src": "store-assets/android-icon-96.png", "sizes": "96x96", "type": "image/png" },
+    { "src": "store-assets/android-icon-144.png", "sizes": "144x144", "type": "image/png" },
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "store-assets/android-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "store-assets/android-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "store-assets/playstore-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

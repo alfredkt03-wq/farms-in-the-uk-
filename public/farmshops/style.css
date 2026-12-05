@@ -1,0 +1,106 @@
+:root{--bg:#f3f0e7;--ink:#173c29;--ink2:#456252;--sage:#739a77;--field:#faf8f2;--line:rgba(23,60,41,.38);--soft:rgba(23,60,41,.14);--amber:#b5651d}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",system-ui,sans-serif;font-size:16px;line-height:1.55}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+
+/* header */
+.top{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:22px 0;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
+.brand svg{width:34px;height:34px}
+.nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px 24px}
+.nav a{text-decoration:none;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.nav a:hover,.nav a[aria-current]{text-decoration:underline;text-underline-offset:6px}
+@media(max-width:640px){.top{align-items:flex-start}.nav{gap:8px 16px}.nav a{font-size:11px;letter-spacing:.1em}.brand span{display:none}}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:48px;padding:56px 0 40px;align-items:start}
+@media(max-width:900px){.hero{grid-template-columns:1fr;gap:32px;padding-top:36px}}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;margin:0 0 18px}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:560;margin:0}
+h1{font-size:clamp(40px,6.2vw,66px);line-height:.96;text-transform:uppercase;letter-spacing:-.005em;margin-bottom:26px}
+.lede{font-size:18px;max-width:34ch;margin:0 0 30px}
+label,.lab{display:block;font-size:13px;font-weight:700;margin:0 0 7px}
+input[type=search],select{width:100%;font:inherit;font-size:15px;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:0;padding:14px 14px;appearance:none;-webkit-appearance:none}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23173c29' stroke-width='1.6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:38px}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.filters .full{grid-column:1/-1}
+.tools{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:18px}
+.toggle{display:inline-flex;align-items:center;gap:12px;border:1px solid var(--line);background:var(--field);padding:10px 14px;cursor:pointer;font-weight:700;font-size:14px;user-select:none}
+.toggle input{position:absolute;opacity:0;pointer-events:none}
+.toggle i{width:40px;height:22px;border-radius:99px;background:#d8d3c2;position:relative;transition:background .15s}
+.toggle i::after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .15s}
+.toggle input:checked+i{background:var(--ink)}
+.toggle input:checked+i::after{transform:translateX(18px)}
+.toggle input:focus-visible+i{outline:2px solid var(--ink);outline-offset:2px}
+.btn{font:inherit;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);background:none;border:1px solid var(--ink);padding:13px 18px;cursor:pointer}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.count{font-size:13px;color:var(--ink2);margin:20px 0 0}
+
+/* map */
+.mapbox{position:sticky;top:16px}
+.maphead{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin:0 0 10px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#map{height:560px;border:1px solid var(--line);background:#e7e3d5}
+@media(max-width:900px){#map{height:380px}.mapbox{position:static}}
+.leaflet-tile-pane{filter:grayscale(.55) sepia(.22) contrast(.95)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;margin-top:10px;color:var(--ink2)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:10px;height:10px;border-radius:50%;display:inline-block;border:1px solid var(--ink)}
+.popup h4{font-family:Fraunces,Georgia,serif;font-size:17px;margin:0 0 4px;font-weight:600}
+.popup p{margin:0 0 4px;font-size:13px}
+
+/* results */
+.results{padding:36px 0 20px;border-top:1px solid var(--line)}
+.rhead{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:6px}
+.rhead h2{font-size:clamp(28px,4vw,40px)}
+.rhead .n{font-size:13px;color:var(--ink2)}
+.shop{padding:28px 0;border-top:1px solid var(--soft);max-width:860px}
+.shop:first-child{border-top:1px solid var(--line);margin-top:18px}
+.shop h3{font-size:26px;line-height:1.15}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
+.badge{font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--ink);padding:3px 8px}
+.badge.eco{background:var(--ink);color:var(--bg)}
+.badge.milk{border-color:var(--amber);color:var(--amber)}
+.shop p{margin:10px 0 0}
+.shop .addr{font-size:15px}
+.shop .meta{font-size:13px;color:var(--ink2)}
+.links{display:flex;gap:22px;flex-wrap:wrap;margin-top:14px}
+.links a{font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;text-decoration:none}
+.links a:hover{text-decoration:underline;text-underline-offset:4px}
+.more{margin:26px 0 0}
+.empty,.status{padding:28px 0;color:var(--ink2);max-width:60ch}
+
+/* content blocks */
+.block{border-top:1px solid var(--line);padding:44px 0}
+.block h2{font-size:clamp(26px,3.6vw,38px);margin-bottom:18px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:40px;max-width:980px}
+@media(max-width:800px){.cols{grid-template-columns:1fr;gap:20px}}
+.block p,.block li{max-width:62ch}
+.block ul{padding-left:20px;margin:0 0 14px}
+.callout{border:1px solid var(--ink);background:var(--field);padding:20px 22px;max-width:760px;margin-top:22px}
+.callout b{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px}
+.callout p{margin:0}
+.foot{border-top:1px solid var(--line);padding:30px 0 60px;font-size:13px;color:var(--ink2)}
+.foot p{max-width:80ch;margin:0 0 8px}
+.badge.award{background:#b5651d;border-color:#b5651d;color:#fff}
+
+/* section switcher: farm shops / butchers / raw milk / everything */
+.sections{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--ink);margin:32px 0 0;background:var(--field)}
+.sections>*{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:14px;align-items:center;text-align:left;font:inherit;color:var(--ink);background:none;border:0;border-left:1px solid var(--ink);padding:18px 20px;cursor:pointer;text-decoration:none}
+.sections>*:first-child{border-left:0}
+.sections svg{grid-row:1/3;width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.sections b{font-family:Fraunces,Georgia,serif;font-weight:560;font-size:21px;line-height:1.1}
+.sections .n{font-size:12px;color:var(--ink2);min-height:1em}
+.sections>*:hover{background:var(--bg)}
+.sections>[aria-pressed=true],.sections>[aria-current]{background:var(--ink);color:var(--bg)}
+.sections>[aria-pressed=true] .n,.sections>[aria-current] .n{color:rgba(243,240,231,.75)}
+@media(max-width:760px){.sections{grid-template-columns:1fr 1fr;margin-top:20px}.sections>*{padding:14px}.sections>*:nth-child(3){border-left:0}.sections>*:nth-child(n+3){border-top:1px solid var(--ink)}.sections b{font-size:17px}.sections svg{width:26px;height:26px}}
+
+/* five section buttons: grid lines drawn by the gap, so wrapping on small screens stays tidy */
+.sections{grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:var(--ink)}
+.sections>*{border-left:0!important;border-top:0!important;background:var(--field)}
+.sections>[aria-pressed=true],.sections>[aria-current]{background:var(--ink)}
+@media(max-width:960px){.sections{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.sections{grid-template-columns:1fr 1fr}.sections>*:last-child:nth-child(odd){grid-column:1/-1}}
