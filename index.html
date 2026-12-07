@@ -2740,13 +2740,7 @@ button:active,.presets button:active,.animals button:active,.jump button:active,
     if (off.length) parts.push('off=' + off.join(','));
     if (openId) parts.push('p=' + encodeURIComponent(openId));
     if (profileOpen && openId) parts.push('pg=profile');
-    // In a sandboxed preview (an "about:srcdoc" document, e.g. the Claude artifact viewer)
-    // replaceState throws a SecurityError even for a same-page hash change - harmless to skip
-    // there, but left unguarded it would abort whatever code runs after this call on every
-    // search, filter or map move.
-    try {
-      history.replaceState(null, '', '#' + map.getZoom() + '/' + c.lat.toFixed(4) + '/' + c.lng.toFixed(4) + (parts.length ? '?' + parts.join('&') : ''));
-    } catch (e) {}
+    history.replaceState(null, '', '#' + map.getZoom() + '/' + c.lat.toFixed(4) + '/' + c.lng.toFixed(4) + (parts.length ? '?' + parts.join('&') : ''));
   }
   // Shows one seller's full profile page (description, price list, contact) in place of the map -
   // reached from a pin's popup ("Full profile") or a direct ...&p=<id>&pg=profile link.
