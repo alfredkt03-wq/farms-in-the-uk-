@@ -953,11 +953,16 @@ button:active,.presets button:active,.animals button:active,.jump button:active,
    live inside .findrow too (so the dropdown can anchor under the input), and they must keep
    their own normal-case styling from the #pfl rules below, not inherit the Near-me button's look. */
 .findrow > button{font:inherit;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:var(--ink);color:var(--bg);border:1px solid var(--ink);padding:0 12px;cursor:pointer}
-.radrow{display:flex;align-items:center;gap:8px;margin-top:8px}
+.radrow{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;margin-top:8px}
 .radrow[hidden]{display:none}
-.radrow label{font-size:12px;color:var(--ink2)}
+.radrow label{font-size:12px;color:var(--ink2);flex-basis:100%}
 .radrow select,.radrow input[type=number]{font:inherit;font-size:16px;padding:5px 6px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:0}
-.radrow input[type=number]{width:70px}
+.radrow input[type=number]{width:60px}
+.radchips{display:flex;gap:6px;flex-wrap:wrap}
+.radchips button{font:inherit;font-size:14px;font-weight:700;padding:9px 16px;min-height:40px;min-width:48px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;border-radius:999px}
+.radchips button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.radcustom{display:inline-flex;align-items:center;gap:6px;color:var(--ink2);font-size:13px}
+@media(max-width:560px){.radchips button{padding:10px 16px;font-size:15px}.radrow input[type=number]{min-height:40px;width:64px}}
 /* Anchored to the search row itself (not a fixed pixel guess from the top of .find), so it
    always sits right under the input+button, however tall the preset-button row above wraps to. */
 #pfl{position:absolute;z-index:700;left:0;right:0;top:100%;margin:4px 0 0;padding:0;list-style:none;background:var(--bg);border:1px solid var(--ink);max-height:260px;overflow:auto}
@@ -1099,7 +1104,11 @@ button:active,.presets button:active,.animals button:active,.jump button:active,
         <div class="presets" role="group" aria-label="Quick choice"><span class="al">Show</span><button type="button" data-preset="farm_shop">Farm shops</button><button type="button" data-preset="butcher">Butchers</button><button type="button" data-preset="milk">Dairy</button><button type="button" data-preset="eggs">Eggs</button><button type="button" data-preset="beef">Beef</button><button type="button" data-preset="all">Everything</button><button type="button" data-preset="butcherPicks">Online butchers</button></div>
         <label for="pf">Search farms or places</label>
         <div class="findrow"><input id="pf" type="search" placeholder="Town, postcode or farm name" autocomplete="off" aria-controls="pfl"><button type="button" id="near">Near me</button><ul id="pfl" role="listbox" hidden></ul></div>
-        <div class="radrow" id="radrow" hidden><label for="pfradius">Show places within</label><input type="number" id="pfradius" min="1" max="100" step="1" value="15"><span>mi</span></div>
+        <div class="radrow" id="radrow" hidden>
+          <label for="pfradius">Show places within</label>
+          <div class="radchips" role="group" aria-label="Quick distance"><button type="button" data-mi="5">5</button><button type="button" data-mi="10" aria-pressed="true">10</button><button type="button" data-mi="25">25</button><button type="button" data-mi="50">50</button></div>
+          <span class="radcustom"><input type="number" id="pfradius" min="1" max="100" step="1" value="10"><span>mi</span></span>
+        </div>
         <div class="radrow"><label for="regionSel">Or browse by region</label><select id="regionSel"><option value="">Choose a region…</option><option>East Midlands</option><option>East of England</option><option>London</option><option>North East</option><option>North West</option><option>Northern Ireland</option><option>Scotland</option><option>South East</option><option>South West</option><option>Wales</option><option>West Midlands</option><option>Yorkshire and the Humber</option></select></div>
         <p id="pfmsg" role="status"></p>
       </div>
@@ -1901,7 +1910,7 @@ button:active,.presets button:active,.animals button:active,.jump button:active,
     map.flyTo(preSelectView.center, preSelectView.zoom, { duration: 0.7, easeLinearity: 0.35 });
     preSelectView = null;
   }
-  var originLabel = '', originAcc = null, radiusMi = 15; // "near me" state: kept so the distance filter can be changed without re-searching
+  var originLabel = '', originAcc = null, radiusMi = 10; // "near me" state: kept so the distance filter can be changed without re-searching
   var LOC_KEY = 'ff_loc'; // remembers the last place searched, so a returning visit shows "near you" straight away, with no re-typing or location prompt
   function loadSavedLoc() { try { var v = JSON.parse(localStorage.getItem(LOC_KEY) || 'null'); return v && isFinite(v.lat) && isFinite(v.lon) ? v : null; } catch (e) { return null; } }
   function saveLoc(lat, lon, label, acc, mi) { try { localStorage.setItem(LOC_KEY, JSON.stringify({ lat: lat, lon: lon, label: label, acc: acc || null, mi: mi })); } catch (e) { /* storage unavailable: nothing persisted, no harm done */ } }
@@ -2402,21 +2411,30 @@ button:active,.presets button:active,.animals button:active,.jump button:active,
     if (b && b.isValid()) flyToRegion(b.pad(0.2), { duration: 1, easeLinearity: 0.35, maxZoom: 14 });
     else map.flyTo(origin, acc && acc < 1000 ? 13 : 11, { duration: 1, easeLinearity: 0.35 });
     $('pfmsg').textContent = label + ': ' + nearIds.length + (nearIds.length === 1 ? ' place' : ' places') + ' within ' + radiusMi + ' miles, shown on the map. Nearest first in the list.';
-    var radSel = $('pfradius'), radRow = $('radrow'); if (radSel) radSel.value = String(radiusMi); if (radRow) radRow.hidden = false;
+    var radSel = $('pfradius'), radRow = $('radrow'); if (radSel) radSel.value = String(radiusMi); if (radRow) radRow.hidden = false; syncRadChips(radiusMi);
     if (!skipSave) saveLoc(lat, lon, label, acc, radiusMi);
     updateLabels();
   }
   // Changing the radius re-filters around the same origin without a new geolocation prompt or text search.
   // A free number field (1-100 mi) rather than a fixed list of choices, so any distance in that
   // range can be typed directly instead of picking the nearest preset.
+  // Keeps the row of quick-distance chips (5/10/25/50 mi) in sync with whatever the radius
+  // actually is, whether that came from tapping a chip or typing a custom number - so a phone
+  // user mostly never needs the fiddly number spinner at all.
+  function syncRadChips(v) {
+    document.querySelectorAll('#radrow .radchips button').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-mi') === String(v) ? 'true' : 'false');
+    });
+  }
   function setupRadius() {
     var sel = $('pfradius'); if (!sel) return;
     function apply() {
       var v = Math.round(Number(sel.value));
-      if (!isFinite(v)) v = 15;
+      if (!isFinite(v)) v = 10;
       v = Math.max(1, Math.min(100, v));
       sel.value = String(v);
       radiusMi = v;
+      syncRadChips(v);
       if (!origin) return;
       var nearIds = nearIdsFor(radiusMi * 1609.34);
       setFocus(nearIds);
@@ -2428,6 +2446,10 @@ button:active,.presets button:active,.animals button:active,.jump button:active,
     }
     // 'change' (blur/Enter) applies the typed number; the up/down spinner arrows also fire 'change'.
     sel.addEventListener('change', apply);
+    // One tap sets the distance and re-filters immediately - no keyboard, no spinner arrows.
+    document.querySelectorAll('#radrow .radchips button').forEach(function (b) {
+      b.addEventListener('click', function () { sel.value = b.getAttribute('data-mi'); apply(); });
+    });
   }
   // "Browse by region" dropdown: same jump as clicking a shaded region on the map or typing its name,
   // just more discoverable for anyone who'd rather pick from a list.
