@@ -1900,7 +1900,7 @@ button:active,.presets button:active,.animals button:active,.jump button:active,
   // A touchscreen's "pointer" is coarse (a fingertip), unlike a mouse - used both to size tap
   // targets (dots, buttons) and to decide whether scroll-wheel zoom should be on (see init()).
   var isTouch = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
-  var vectorBase = false, extra = '', animal = '', selRing = null, regions = null, regionLayer = null, origin = null, originMark = null, places = [], labelLayer = null, all = [], on = {}, q = '', country = 'UK', map, cluster, markerOf = {}, dataOf = {}, pending = SOURCES.length, failed = [], searchFocus = null, focusIds = [];
+  var vectorBase = false, extra = '', animal = '', selRing = null, selRegionOutline = null, regions = null, regionLayer = null, origin = null, originMark = null, places = [], labelLayer = null, all = [], on = {}, q = '', country = 'UK', map, cluster, markerOf = {}, dataOf = {}, pending = SOURCES.length, failed = [], searchFocus = null, focusIds = [];
   // The view the map was at before jumping in on one selected place, so closing that place's
   // popup brings you back out rather than leaving you stuck zoomed in on it.
   var preSelectView = null;
@@ -2394,12 +2394,25 @@ button:active,.presets button:active,.animals button:active,.jump button:active,
   // Place finder: type a town, village or postcode, or use your location. The list then sorts by distance.
   var accMark = null;
   function nearIdsFor(radiusM) { return all.filter(function (s) { return origin.distanceTo([s.lat, s.lon]) <= radiusM; }).map(function (s) { return s.id; }); }
+  // Drawn whenever a county or region is selected (by search or the dropdown), so the map itself
+  // shows which area was picked - otherwise the map just zooms in and labels whichever town happens
+  // to be biggest inside it (e.g. "OXFORD"), which looks like it matched the wrong thing even though
+  // the result panel correctly says "Oxfordshire". Cleared on a plain town search or a reset.
+  function showRegionOutline(f) {
+    if (selRegionOutline) { map.removeLayer(selRegionOutline); selRegionOutline = null; }
+    if (!f) return;
+    selRegionOutline = L.geoJSON(f, {
+      pane: 'regions', interactive: false,
+      style: { color: '#173c29', weight: 3, dashArray: '7 6', fill: true, fillColor: '#173c29', fillOpacity: 0.05 }
+    }).addTo(map);
+  }
   function goTo(lat, lon, label, acc, mi, skipSave) {
     origin = L.latLng(lat, lon);
     originLabel = label; originAcc = acc || null;
     // Searching a place while a region was still selected would otherwise leave the region
     // dropdown showing a stale name even though the map has moved on to the new search.
     var regionSelG = $('regionSel'); if (regionSelG) regionSelG.value = '';
+    showRegionOutline(null);
     if (mi) radiusMi = mi;
     if (originMark) map.removeLayer(originMark);
     if (accMark) map.removeLayer(accMark), accMark = null;
@@ -2467,6 +2480,7 @@ button:active,.presets button:active,.animals button:active,.jump button:active,
         origin = null;
         var radRowG = $('radrow'); if (radRowG) radRowG.hidden = true;
         setFocus(null);
+        showRegionOutline(null);
         lockView();
         var pfmsg = $('pfmsg'); if (pfmsg) pfmsg.textContent = 'Showing all places on the map.';
         updateLabels();
@@ -2482,6 +2496,7 @@ button:active,.presets button:active,.animals button:active,.jump button:active,
       var radRow = $('radrow'); if (radRow) radRow.hidden = true;
       var ids = all.filter(function (s) { return regionOf(s.lat, s.lon, f.properties.tier) === f; }).map(function (s) { return s.id; });
       setFocus(ids);
+      showRegionOutline(f);
       flyToRegion(f._bb || L.geoJSON(f).getBounds(), { padding: [20, 20], duration: 0.9, easeLinearity: 0.35, cage: true });
       // Count what's actually shown (region AND any active type filter, e.g. "Beef"), not just the
       // region's raw total - otherwise picking a region while a filter is on says e.g. "99 places"
@@ -2616,6 +2631,7 @@ button:active,.presets button:active,.animals button:active,.jump button:active,
       var regionSel2 = $('regionSel'); if (regionSel2) regionSel2.value = '';
       var ids = all.filter(function (s) { return regionOf(s.lat, s.lon, f.properties.tier) === f; }).map(function (s) { return s.id; });
       setFocus(ids);
+      showRegionOutline(f);
       flyToRegion(f._bb || L.geoJSON(f).getBounds(), { padding: [20, 20], duration: 0.9, easeLinearity: 0.35, cage: true });
       // Count what's actually shown (region AND any active type filter), not the region's raw total - see the matching fix in setupRegionSel().
       var shownCount2 = visible().length;
