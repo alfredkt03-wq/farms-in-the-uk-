@@ -2844,7 +2844,7 @@ button:active,.presets button:active,.animals button:active,.jump button:active,
     // or fails (e.g. the page's own data fetches not loading), scroll-zooming out should still never
     // be able to leave the UK and show the whole world. This is the hard floor; lockView() tightens
     // it further once everything has actually loaded.
-    map = L.map('bigmap', { preferCanvas: true, scrollWheelZoom: !isTouch, zoomControl: false, attributionControl: false, zoomSnap: 0.5, maxZoom: 18, zoomDelta: 0.5, zoomAnimation: !isTouch, easeLinearity: 0.25, maxBoundsViscosity: 1, wheelPxPerZoomLevel: 120, wheelDebounceTime: 60, minZoom: 4, maxBounds: BOUNDS.pad(0.6) }).setView([53.6, -4.5], 5);
+    map = L.map('bigmap', { preferCanvas: true, scrollWheelZoom: !isTouch, zoomControl: false, attributionControl: false, zoomSnap: 0.5, maxZoom: 18, zoomDelta: 0.5, zoomAnimation: !isTouch, easeLinearity: 0.25, maxBoundsViscosity: 1, wheelPxPerZoomLevel: 120, wheelDebounceTime: 60, minZoom: 5, maxBounds: BOUNDS.pad(0.2) }).setView([53.6, -4.5], 5);
     // No on-map attribution control: Leaflet/OpenStreetMap/OpenMapTiles/OpenFreeMap credit and
     // the ONS (Open Government Licence) boundary-data credit are given in full on the terms page
     // instead, rather than as an overlay on top of the map.
