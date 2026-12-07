@@ -2844,7 +2844,7 @@ button:active,.presets button:active,.animals button:active,.jump button:active,
     // or fails (e.g. the page's own data fetches not loading), scroll-zooming out should still never
     // be able to leave the UK and show the whole world. This is the hard floor; lockView() tightens
     // it further once everything has actually loaded.
-    map = L.map('bigmap', { preferCanvas: true, scrollWheelZoom: !isTouch, zoomControl: false, attributionControl: false, zoomSnap: 0.5, maxZoom: 15, zoomDelta: 0.5, zoomAnimation: true, easeLinearity: 0.25, maxBoundsViscosity: 1, wheelPxPerZoomLevel: 120, wheelDebounceTime: 60, minZoom: 4, maxBounds: BOUNDS.pad(0.6) }).setView([53.6, -4.5], 5);
+    map = L.map('bigmap', { preferCanvas: true, scrollWheelZoom: !isTouch, zoomControl: false, attributionControl: false, zoomSnap: 0.5, maxZoom: 18, zoomDelta: 0.5, zoomAnimation: !isTouch, easeLinearity: 0.25, maxBoundsViscosity: 1, wheelPxPerZoomLevel: 120, wheelDebounceTime: 60, minZoom: 4, maxBounds: BOUNDS.pad(0.6) }).setView([53.6, -4.5], 5);
     // No on-map attribution control: Leaflet/OpenStreetMap/OpenMapTiles/OpenFreeMap credit and
     // the ONS (Open Government Licence) boundary-data credit are given in full on the terms page
     // instead, rather than as an overlay on top of the map.
@@ -2872,39 +2872,13 @@ button:active,.presets button:active,.animals button:active,.jump button:active,
       // Labels are baked into these tiles already, so no separate labels overlay is needed.
       L.geoJSON(OUTLINE,{pane:'tilePane',style:{color:'#173c29',weight:0.6,fillColor:'#f1eee4',fillOpacity:1},interactive:false}).addTo(map);map.createPane('roads').style.zIndex=360;map.getPane('roads').style.pointerEvents='none';L.geoJSON(ROADS,{pane:'roads',interactive:false,style:function(f){var t=f.properties.t;return {color:t===1?'#e8762d':t===2?'#f0a63a':'#f3c95a',weight:t===1?1.8:t===2?1.32:0.84,opacity:t===3?0.85:1}}}).addTo(map);
     }
-    function boostRoads(m) {
-      var MAJOR = /motorway|trunk|primary/, MID = /secondary|tertiary/;
-      (m.getStyle().layers || []).forEach(function (ly) {
-        if (ly['source-layer'] !== 'transportation' || ly.type !== 'line') return;
-        var id = ly.id, f = JSON.stringify(ly.filter || '') + id;
-        var from = MAJOR.test(f) ? 4 : MID.test(f) ? 7 : /minor|service|track|path/.test(f) ? 10 : 8;
-        try { m.setLayerZoomRange(id, Math.min(ly.minzoom || 0, from), 24); } catch (e) { /* keep style default */ }
-        try {
-          var w = m.getPaintProperty(id, 'line-width');
-          var k = MAJOR.test(f) ? 1.6 : MID.test(f) ? 1.4 : 1.25;
-          if (typeof w === 'number') m.setPaintProperty(id, 'line-width', w * k);
-          else if (w) m.setPaintProperty(id, 'line-width', ['*', k, w]);
-          m.setPaintProperty(id, 'line-opacity', 1);
-        } catch (e) { /* expression the style does not allow scaling: leave it */ }
-        // Google-like road colours: orange motorways, amber main roads, yellow B roads, white minor roads with grey edges
-        if (/rail|path|track|ferry/.test(id)) return;
-        var col = /motorway/.test(f) ? '#e8762d' : /trunk|primary/.test(f) ? '#f0a63a' : MID.test(f) ? '#f3c95a' : '#ffffff';
-        if (/casing/.test(id)) col = MAJOR.test(f) ? '#b5531a' : '#a8a39a';
-        try { m.setPaintProperty(id, 'line-color', col); } catch (e) { /* leave the style's colour */ }
-      });
-    }
-    var webgl = false;
-    try { var cv = document.createElement('canvas'); webgl = !!(window.WebGLRenderingContext && (cv.getContext('webgl2') || cv.getContext('webgl'))); } catch (e) { /* no WebGL */ }
-    if (L.maplibreGL && window.maplibregl && webgl) {
-      try {
-        var gl = L.maplibreGL({ style: 'https://tiles.openfreemap.org/styles/liberty', attribution: '<a href="https://openfreemap.org">OpenFreeMap</a> &copy; <a href="https://www.openmaptiles.org/">OpenMapTiles</a> ' + OSM_ATTR }).addTo(map);
-        vectorBase = true;
-        var glm = gl.getMaplibreMap && gl.getMaplibreMap();
-        // Roads stand out at every zoom: main roads from country level, every road and lane from town level, drawn wider and darker.
-        if (glm) glm.on('load', function () { boostRoads(glm); });
-        if (glm) glm.on('error', function (ev) { if (vectorBase && !glm.isStyleLoaded()) { map.removeLayer(gl); vectorBase = false; rasterBase(); updateLabels(); } });
-      } catch (e) { vectorBase = false; rasterBase(); }
-    } else rasterBase();
+    // A WebGL vector basemap (MapLibre GL, styled via OpenFreeMap) was wired up here, but the
+    // MapLibre GL JS library itself was never actually bundled into this file, so window.maplibregl
+    // and L.maplibreGL were always undefined - the vector path never ran, not even once, and every
+    // page load still paid for creating (and immediately discarding) a throwaway WebGL context just
+    // to check. Removed: raster tiles are the only basemap that has ever actually rendered here, and
+    // this was pure startup overhead for a feature that didn't exist.
+    rasterBase();
     if (L.control.scale) L.control.scale({ position: 'bottomright', maxWidth: 110, imperial: true, metric: true }).addTo(map);
     cluster = L.markerClusterGroup ? L.markerClusterGroup({
       // No disableClusteringAtZoom: a few listings share the exact same postcode/town-centre geocode (two shops,
