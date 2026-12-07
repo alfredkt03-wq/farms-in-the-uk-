@@ -2028,16 +2028,42 @@ button:active,.presets button:active,.animals button:active,.jump button:active,
     }).join('');
   }
 
+  function near1(a, b) { // true when a and b differ by at most one letter (typo, missing or extra letter)
+    if (Math.abs(a.length - b.length) > 1) return false;
+    var i = 0, j = 0, d = 0;
+    while (i < a.length && j < b.length) { if (a[i] === b[j]) { i++; j++; continue; } if (++d > 1) return false; if (a.length > b.length) i++; else if (b.length > a.length) j++; else { i++; j++; } }
+    return d + (a.length - i) + (b.length - j) <= 1;
+  }
   function visible() {
     var tokens = norm(q).split(' ').filter(Boolean), pc = q.replace(/\s+/g, '').toUpperCase();
-    return all.filter(function (s) {
+    function base(s) {
       if (searchFocus && searchFocus.indexOf(s.id) === -1) return false;
       if (on[s.kind] === false) return false;
       if (country && s._c !== country) return false;
       if (animal && animalsOf(s).indexOf(animal) === -1) return false;
       if (extra && !sellsOf(s, extra)) return false;
+      return true;
+    }
+    var strict = all.filter(function (s) {
+      if (!base(s)) return false;
       if (!tokens.length) return true;
       return tokens.every(function (t) { return s._h.indexOf(t) !== -1; }) || (pc.length >= 2 && s._pc.indexOf(pc) === 0);
+    });
+    if (strict.length || !tokens.length) return strict;
+    // A plain substring search goes blank on a single typo (a letter missing or swapped in a town
+    // name), which looks like the directory has nothing there rather than like a spelling slip.
+    // Only kicks in when the strict match above found literally nothing, and only tolerates a
+    // one-letter slip on longer words, so it never loosens an already-working search.
+    var long = tokens.filter(function (t) { return t.length >= 4; });
+    if (!long.length) return strict;
+    return all.filter(function (s) {
+      if (!base(s)) return false;
+      var words = s._hw || (s._hw = s._h.split(' '));
+      return tokens.every(function (t) {
+        if (s._h.indexOf(t) !== -1) return true;
+        if (t.length < 4) return false;
+        return words.some(function (w) { return near1(t, w) || (w.length >= t.length && near1(t, w.slice(0, t.length))); });
+      });
     });
   }
 
@@ -2572,13 +2598,8 @@ button:active,.presets button:active,.animals button:active,.jump button:active,
     var inp = $('pf'), list = $('pfl'), seq = 0;
     function hide() { list.hidden = true; list.innerHTML = ''; }
     // One search box for farms and places. Farms are ranked by how well their name matches (whole name, start of name,
-    // start of a word, every word, then near misses such as a typo), then towns and villages.
-    function near1(a, b) { // true when a and b differ by at most one letter (typo, missing or extra letter)
-      if (Math.abs(a.length - b.length) > 1) return false;
-      var i = 0, j = 0, d = 0;
-      while (i < a.length && j < b.length) { if (a[i] === b[j]) { i++; j++; continue; } if (++d > 1) return false; if (a.length > b.length) i++; else if (b.length > a.length) j++; else { i++; j++; } }
-      return d + (a.length - i) + (b.length - j) <= 1;
-    }
+    // start of a word, every word, then near misses such as a typo), then towns and villages. near1() (typo tolerance)
+    // is shared with the page-top "Search the whole UK" box's fallback match, defined once above with visible().
     function farmScore(sx, v, toks) {
       var n = sx._n || (sx._n = norm(sx.name)), words = sx._w || (sx._w = n.split(' ')), where = sx._t || (sx._t = norm([sx.town, sx.area, sx.county, sx.postcode, sx.region, sx.address, KINDS[sx.kind].label, sx.description, sx.species, (sx.also || []).join(' ')].join(' ')));
       if (n === v) return 100;
