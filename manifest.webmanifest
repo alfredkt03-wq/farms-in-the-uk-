@@ -1,0 +1,15 @@
+{
+  "name": "Find Farms Near You: UK",
+  "short_name": "Find Farms",
+  "description": "One map of farm shops, butchers, raw milk producers and egg sellers across the UK and Ireland.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f1eee4",
+  "theme_color": "#173c29",
+  "icons": [
+    { "src": "icon-32.png", "sizes": "32x32", "type": "image/png" },
+    { "src": "icon-180.png", "sizes": "180x180", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
