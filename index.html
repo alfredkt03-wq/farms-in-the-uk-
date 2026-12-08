@@ -744,7 +744,7 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{ou
 /* map */
 .mapbox{position:sticky;top:16px}
 .maphead{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin:0 0 10px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-#map{height:560px;border:1px solid var(--line);background:#e7e3d5}
+#map{height:560px;border:1px solid var(--line);background:#9fc0bc}
 @media(max-width:900px){#map{height:380px}.mapbox{position:static}}
 .leaflet-tile-pane{filter:grayscale(.55) sepia(.22) contrast(.95)}
 .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;margin-top:10px;color:var(--ink2)}
@@ -806,7 +806,7 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{ou
 .sections>[aria-pressed=true],.sections>[aria-current]{background:var(--ink)}
 @media(max-width:960px){.sections{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:760px){.sections{grid-template-columns:1fr 1fr}.sections>*:last-child:nth-child(odd){grid-column:1/-1}}
-#bigmap{background:#dde4de!important}.pv{background:#173c29;color:#f3f0e7;font:500 13px "DM Sans",sans-serif;padding:9px 14px;margin:0 -28px;text-align:center}</style>
+#bigmap{background:#9fc0bc!important}.pv{background:#173c29;color:#f3f0e7;font:500 13px "DM Sans",sans-serif;padding:9px 14px;margin:0 -28px;text-align:center}</style>
 <style>
 .bigmap{padding:34px 0 8px}
 .bigmap h1{font-size:clamp(32px,5vw,54px);margin-bottom:22px}
@@ -911,7 +911,7 @@ button:active,.presets button:active,.animals button:active,.jump button:active,
 @media(max-width:900px){.stage{grid-template-columns:1fr}}
 .mapcol{position:relative;border-right:1px solid var(--ink)}
 @media(max-width:900px){.mapcol{border-right:0;border-bottom:1px solid var(--ink)}}
-#bigmap{height:min(74vh,740px);min-height:440px;background:#e8e4d6;outline:0}
+#bigmap{height:min(74vh,740px);min-height:440px;background:#9fc0bc;outline:0}
 #maploader{position:absolute;left:0;right:0;top:0;height:min(74vh,740px);min-height:440px;display:flex;align-items:center;justify-content:center;gap:8px;background:#e8e4d6;pointer-events:none;opacity:1;transition:opacity .35s ease}
 #maploader.gone{opacity:0}
 #maploader i{width:9px;height:9px;border-radius:50%;background:#173c29;opacity:.25;animation:mlpulse 1s ease-in-out infinite}
@@ -1115,7 +1115,7 @@ button:active,.presets button:active,.animals button:active,.jump button:active,
     </div>
     <aside class="side" aria-label="Places in view">
       <div class="find">
-        <div class="presets" role="group" aria-label="Quick choice"><span class="al">Show</span><button type="button" data-preset="farm_shop">Farm shops</button><button type="button" data-preset="butcher">Butchers</button><button type="button" data-preset="milk">Dairy</button><button type="button" data-preset="eggs">Eggs</button><button type="button" data-preset="beef">Beef</button><button type="button" data-preset="all">Everything</button><button type="button" data-preset="butcherPicks">Online butchers</button></div>
+        <div class="presets" role="group" aria-label="Quick choice"><span class="al">Show</span><button type="button" data-preset="farm_shop">Farm shops</button><button type="button" data-preset="butcher">Butchers</button><button type="button" data-preset="milk">Dairy</button><button type="button" data-preset="raw_dairy">Raw dairy</button><button type="button" data-preset="eggs">Eggs</button><button type="button" data-preset="beef">Beef</button><button type="button" data-preset="all">Everything</button><button type="button" data-preset="butcherPicks">Online butchers</button></div>
         <label for="pf">Search farms or places</label>
         <div class="findrow"><input id="pf" type="search" placeholder="Town, postcode or farm name" autocomplete="off" aria-controls="pfl"><button type="button" id="near">Near me</button><ul id="pfl" role="listbox" hidden></ul></div>
         <div class="radrow" id="radrow" hidden>
@@ -2864,7 +2864,7 @@ button:active,.presets button:active,.animals button:active,.jump button:active,
     // or fails (e.g. the page's own data fetches not loading), scroll-zooming out should still never
     // be able to leave the UK and show the whole world. This is the hard floor; lockView() tightens
     // it further once everything has actually loaded.
-    map = L.map('bigmap', { preferCanvas: true, scrollWheelZoom: !isTouch, zoomControl: false, attributionControl: false, zoomSnap: 0.5, maxZoom: 15, zoomDelta: 0.5, zoomAnimation: !isTouch, easeLinearity: 0.25, maxBoundsViscosity: 1, wheelPxPerZoomLevel: 120, wheelDebounceTime: 60, minZoom: 5, maxBounds: BOUNDS.pad(0.2) }).setView([53.6, -4.5], 5);
+    map = L.map('bigmap', { preferCanvas: true, scrollWheelZoom: !isTouch, zoomControl: false, attributionControl: false, zoomSnap: 0.5, maxZoom: 15, zoomDelta: 0.5, zoomAnimation: false, easeLinearity: 0.25, maxBoundsViscosity: 1, wheelPxPerZoomLevel: 120, wheelDebounceTime: 60, minZoom: 5, maxBounds: BOUNDS.pad(0.2) }).setView([53.6, -4.5], 5);
     // No on-map attribution control: Leaflet/OpenStreetMap/OpenMapTiles/OpenFreeMap credit and
     // the ONS (Open Government Licence) boundary-data credit are given in full on the terms page
     // instead, rather than as an overlay on top of the map.
@@ -2910,6 +2910,28 @@ button:active,.presets button:active,.animals button:active,.jump button:active,
       // top of the pinch-zoom animation, which is the other half of what made zooming feel choppy
       // on phones. Desktop keeps the animation; it's not under the same per-frame load there.
       showCoverageOnHover: false, removeOutsideVisibleBounds: true, maxClusterRadius: 28, spiderfyOnMaxZoom: true, spiderfyDistanceMultiplier: 1.6, chunkedLoading: true, animate: !isTouch,
+      // Default spiderfy spaces every pin out from the cluster's centre with no ceiling - a stack of
+      // 20+ shops at one shared geocode (a town-centre fallback point, or several shops at one address)
+      // spirals out past the edge of the map div, which clips it: those outer pins exist but sit outside
+      // the visible/clickable area, so "every dot" wasn't actually reachable. This keeps every ring's
+      // radius inside the map's own current size and clamps each point back onto the visible canvas, so
+      // however many pins share a spot, all of them land somewhere on screen you can actually tap.
+      spiderfyShapePositions: function (count, centerPt) {
+        var size = map.getSize(), padX = 26, padY = 26, minX = padX, maxX = size.x - padX, minY = padY, maxY = size.y - padY;
+        var maxR = Math.max(50, Math.min(size.x, size.y) / 2 - 40), pts = [], i = 0, ring = 0;
+        while (i < count) {
+          ring++;
+          var r = Math.min(maxR, 30 + ring * 26);
+          var perRing = Math.max(1, Math.min(count - i, Math.floor((2 * Math.PI * r) / 30)));
+          for (var k = 0; k < perRing && i < count; k++, i++) {
+            var ang = (2 * Math.PI * k / perRing) + ring * 0.35;
+            var x = Math.min(maxX, Math.max(minX, centerPt.x + r * Math.cos(ang)));
+            var y = Math.min(maxY, Math.max(minY, centerPt.y + r * Math.sin(ang)));
+            pts.push(new L.Point(x, y)._round());
+          }
+        }
+        return pts;
+      },
       iconCreateFunction: function (c) {
         var n = c.getChildCount(), d = n < 10 ? 28 : n < 100 ? 34 : 42;
         return L.divIcon({ html: '<div class="fcluster" style="width:' + d + 'px;height:' + d + 'px">' + n + '</div>', className: '', iconSize: [d, d] });
@@ -3121,7 +3143,7 @@ button:active,.presets button:active,.animals button:active,.jump button:active,
     map.on('popupclose', function () { if (selRing) { map.removeLayer(selRing); selRing = null; } openId = ''; writeHash(); restoreViewAfterSelect(); });
     $('types').addEventListener('change', function (e) { var k = e.target.getAttribute('data-kind'); if (k) { on[k] = e.target.checked; pressPreset(''); render(false); } });
     // Quick choice buttons: show only farm shops, only butchers, only raw milk sources, or everything.
-    var PRESET = { farm_shop: { farm_shop: 1 }, butcher: { butcher: 1 }, milk: { raw_milk: 1, milk_vending: 1, stockist: 1, cheese: 1 } };
+    var PRESET = { farm_shop: { farm_shop: 1 }, butcher: { butcher: 1 }, milk: { raw_milk: 1, milk_vending: 1, stockist: 1, cheese: 1 }, raw_dairy: { raw_milk: 1, milk_vending: 1, stockist: 1 } };
     function pressPreset(p) { var bs = document.querySelectorAll('.presets button'); for (var i = 0; i < bs.length; i++) bs[i].setAttribute('aria-pressed', bs[i].getAttribute('data-preset') === p ? 'true' : 'false'); }
     var pr = document.querySelector('.presets');
     document.addEventListener('click', function (e) { // nav and footer links that open a filter on the map
