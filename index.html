@@ -896,12 +896,11 @@ button:active,.presets button:active,.animals button:active,.jump button:active,
    showed. One smooth horizontal strip - swipe sideways, same links, same order, nothing hidden -
    keeps every page (including Terms and Support) just as reachable in a fraction of the height. */
 @media(max-width:760px){
-  .top{display:flex;align-items:center;gap:14px;flex-wrap:nowrap}
+  .top{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap}
   .brand{flex:none}
-  .nav{display:flex;flex-wrap:nowrap;justify-content:flex-start;min-width:0;overflow-x:auto;gap:18px;padding:2px 2px 6px;margin:0 calc(-1*max(0px,env(safe-area-inset-right))) -6px 0;-webkit-overflow-scrolling:touch;scrollbar-width:none;mask-image:linear-gradient(to right,#000,#000 calc(100% - 20px),transparent)}
+  .nav{display:flex;flex:1 1 100%;flex-wrap:wrap;justify-content:flex-start;min-width:0;gap:6px 18px;padding:2px 2px 6px}
   .nav::-webkit-scrollbar{display:none}
   .nav a{white-space:nowrap;font-size:11px;letter-spacing:.08em;flex:none;scroll-snap-align:start}
-  .nav{scroll-snap-type:x proximity}
 }
 /* The title, search box and map now sit right at the top in the HTML itself (no flex-order
    trick needed): title, search, map+list, then the online-butchers and "why it matters"
@@ -1089,7 +1088,6 @@ button:active,.presets button:active,.animals button:active,.jump button:active,
   </a>
   <nav class="nav" aria-label="Main">
     <a href="#" id="suggestOpen">Suggest a place</a>
-    <a href="optional-payment.html">Optional payment</a>
     <a href="terms.html">Terms &amp; privacy</a>
     <a href="support.html">Support</a>
   </nav>
@@ -1271,7 +1269,6 @@ button:active,.presets button:active,.animals button:active,.jump button:active,
 </section>
 </main>
 <footer class="foot">
-  <nav class="foot-nav" aria-label="Footer"><a href="./">Find a farm shop</a><a href="#" data-show="butcher">Butchers</a><a href="#" data-show="milk">Dairy</a><a href="#" aria-current="page">Map</a><a href="optional-payment.html">Optional payment</a></nav>
   <p><b>Check before you travel.</b> Details come from volunteers, public registers and a community directory, and can be out of date. Pins marked lighter are approximate. Phone the seller before you go.</p>
 </footer>
 </div>
@@ -2878,6 +2875,10 @@ button:active,.presets button:active,.animals button:active,.jump button:active,
     // with ~1,500 dots to redraw per frame this is what made pinch-zoom feel choppy on phones;
     // the dots just hold still and snap into place once the gesture ends, instead of fighting
     // the browser for every frame in between. No effect on desktop scroll-zoom.
+    // Create the map's default canvas BEFORE the pin canvas. Leaflet makes that default canvas lazily, the first time
+    // anything else is drawn (the ring around a selected pin, the blue "you are here" dot), and appends it ON TOP of
+    // the pin canvas, where it swallows every tap. That is why pins only worked until the first one was tapped.
+    map.getRenderer(map);
     canvasR = L.canvas({ padding: 0.5, tolerance: isTouch ? 10 : 0, updateWhenZooming: !isTouch });
   // Scroll-wheel zoom is handled by Leaflet itself (scrollWheelZoom + wheelPxPerZoomLevel/
   // wheelDebounceTime above) - a custom accelerator used to live here but made one scroll
