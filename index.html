@@ -1088,6 +1088,7 @@ button:active,.presets button:active,.animals button:active,.jump button:active,
   </a>
   <nav class="nav" aria-label="Main">
     <a href="#" id="suggestOpen">Suggest a place</a>
+    <a href="optional-payment.html">Optional support</a>
     <a href="terms.html">Terms &amp; privacy</a>
     <a href="support.html">Support</a>
   </nav>
@@ -1109,7 +1110,6 @@ button:active,.presets button:active,.animals button:active,.jump button:active,
       <p class="tag">↗ Pick a region or a pin</p>
       <div id="bigmap" role="region" aria-label="Map of farm shops and raw milk sellers"></div>
       <div id="maploader" aria-hidden="true"><i></i><i></i><i></i></div>
-      <div class="rkey" aria-hidden="true"><span>Fewer</span><i></i><span>More listings</span></div>
     </div>
     <aside class="side" aria-label="Places in view">
       <div class="find">
@@ -2097,8 +2097,10 @@ button:active,.presets button:active,.animals button:active,.jump button:active,
     // Flat shade: every region with any listings gets the same dark-green tone (the old darkest
     // value) rather than scaling with how many listings it has - a sparser region used to look
     // pale, so nearby regions didn't read as part of the same map.
-    var t = f._n ? 0.48 : 0;
-    return { color: '#173c29', weight: 0, opacity: 0, fillColor: '#2f6b4a', fillOpacity: t }; // shading only: no outlines drawn around regions
+    // The land itself is now one solid green (see the OUTLINE layer), so the region shapes are drawn invisible: they only
+    // carry the hover name/count and tap-to-zoom. Shading them as well left a grey strip along every coast, because the
+    // region outlines are coarser than the coastline, and spilled green into the sea in places.
+    return { color: '#173c29', weight: 0, opacity: 0, fillColor: '#2f6b4a', fillOpacity: 0 }; // shading only: no outlines drawn around regions
   }
   function shadeRegions(list) {
     if (!regions || !map) return;
@@ -2121,7 +2123,7 @@ button:active,.presets button:active,.animals button:active,.jump button:active,
         style: regionStyle,
         onEachFeature: function (f, l) {
           l.bindTooltip(function () { return esc(f.properties.name) + ' <b>' + f._n + '</b>'; }, { sticky: true, className: 'rtip', direction: 'top' });
-          l.on('mouseover', function () { l.setStyle({ fillColor: '#173c29', fillOpacity: 0.55 }); });
+          l.on('mouseover', function () { l.setStyle({ fillColor: '#173c29', fillOpacity: 0.1 }); });
           l.on('mouseout', function () { regionLayer.resetStyle(l); });
           l.on('click', function () { flyToRegion(l.getBounds(), { padding: [20, 20], duration: 0.9, easeLinearity: 0.35, cage: true }); });
         }
@@ -2891,7 +2893,7 @@ button:active,.presets button:active,.animals button:active,.jump button:active,
       // (The CARTO raster tiles this used to use now require a key and otherwise just
       // watermark every tile "API KEY REQUIRED" - not worth depending on for a fallback path.)
       // Labels are baked into these tiles already, so no separate labels overlay is needed.
-      L.geoJSON(OUTLINE,{pane:'tilePane',style:{color:'#173c29',weight:0.6,fillColor:'#739a77',fillOpacity:1},interactive:false}).addTo(map);map.createPane('roads').style.zIndex=360;map.getPane('roads').style.pointerEvents='none';L.geoJSON(ROADS,{pane:'roads',interactive:false,filter:function(f){var c=f.geometry.coordinates;var p=c[0];return !(p[0]<-5.3&&p[1]<55.4)},style:function(f){var t=f.properties.t;return {color:t===1?'#e8762d':t===2?'#f0a63a':'#f3c95a',weight:t===1?1.8:t===2?1.32:0.84,opacity:t===3?0.85:1}}}).addTo(map);
+      L.geoJSON(OUTLINE,{pane:'tilePane',style:{color:'#173c29',weight:0.6,fillColor:'#259057',fillOpacity:1},interactive:false}).addTo(map);map.createPane('roads').style.zIndex=360;map.getPane('roads').style.pointerEvents='none';L.geoJSON(ROADS,{pane:'roads',interactive:false,filter:function(f){var c=f.geometry.coordinates;var p=c[0];return !(p[0]<-5.3&&p[1]<55.4)},style:function(f){var t=f.properties.t;return {color:t===1?'#e8762d':t===2?'#f0a63a':'#f3c95a',weight:t===1?1.8:t===2?1.32:0.84,opacity:t===3?0.85:1}}}).addTo(map);
     }
     // A WebGL vector basemap (MapLibre GL, styled via OpenFreeMap) was wired up here, but the
     // MapLibre GL JS library itself was never actually bundled into this file, so window.maplibregl
